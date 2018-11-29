@@ -141,3 +141,49 @@ Compiling with Go will likely fail due to a memory allocation failure. Let's pre
 Compile the package with Go
 
 `sudo GOPATH=~/go make`
+
+Confirm Filebeat functions by executing the compiled package with the -v (verbose) and -e (print errors to console) flags. If you see no errors, go ahead and stop the process for now.
+
+`./filebeat -v -e
+
+Let's create a better folder structure that we can use for the package and logging. We'll start by creating some directories
+
+`sudo mkdir /usr/share/filebeat /usr/share/filebeat/bin /etc/filebeat /var/log/filebeat /var/lib/filebeat`
+
+Move all of our filebeat files and directories into these new directories
+
+`sudo mv filebeat /usr/share/filebeat/bin`
+
+`sudo mv module /usr/share/filebeat/`
+
+`sudo mv modules.d/ /etc/filebeat/`
+
+`sudo cp filebeat.yml /etc/filebeat/filebeat.yml`
+
+Modify the permissions to 750 and ownership to root:root
+
+`sudo chmod 750 /var/log/filebeat`
+
+`sudo chmod 750 /etc/filebeat/`
+
+`sudo chown -R root:root /usr/share/filebeat/*`
+
+Enable and start the Filebeat service
+
+`systemctl enable filebeat`
+
+`systemctl start filebeat`
+
+Verify it's running and not failed
+
+`systemctl status filebeat`
+
+## Configure Filebeat
+
+Configure Filebeat via filebeat.yml
+
+`vi /etc/filebeat.yml`
+
+Restart filebeat to use the updated configuration
+
+`systemctl restart filebeat`
