@@ -138,8 +138,6 @@ Compiling with Go will likely fail due to a memory allocation failure. Let's pre
 
 `sudo dphys-swapfile swapon`
 
-Make the package
-
-`sudo make`
+Compile the package with Go
 
 `sudo GOPATH=~/go make`
