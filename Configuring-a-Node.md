@@ -184,6 +184,16 @@ Configure Filebeat via filebeat.yml
 
 `vi /etc/filebeat.yml`
 
+We'll want to comment out the "output" and "hosts" directives under Elasticsearch output, then uncomment the same under Logstash output. We then need to specify the Logstash host from the default "localhost" (replace "logstash.farmalytics.com" appropriately).
+
+`sudo sed -i 's/output.elasticsearch/#output.elasticsearch/' /etc/filebeat/filebeat.yml`
+
+`sudo sed -i 's/hosts: \["localhost:9200"\]/#hosts:\["localhost:9200"\]/' /etc/filebeat/filebeat.yml`
+
+`sudo sed -i 's/#output.logstash/output.logstash/' /etc/filebeat/filebeat.yml`
+
+`sudo sed -i 's/#hosts: \["localhost:5044"\]/hosts: \["logstash.farmalytics.com:5044"\]/' /etc/filebeat/filebeat.yml`
+
 Restart filebeat to use the updated configuration
 
 `systemctl restart filebeat`
