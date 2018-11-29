@@ -13,6 +13,8 @@ Set it all up...will add specific wiring steps later
 
 I will start by referencing this excellent guide - https://learn.sparkfun.com/tutorials/getting-started-with-the-raspberry-pi-zero-wireless/all
 
+## Initial Configuration with NOOBS
+
 I like this guide because it gives a great overview of more than just booting a Raspberry Pi. Essentially, after everything is wired, powered on, and connected to a monitor for the first time, we'll need to use either NOOBS or a .img file for initializing the OS. I'm using NOOBS, because it came on the device, and I feel there will be more interesting challenges to write about...
 
 Upon the initial boot when NOOBS appears (v2.7 at this time) it's a good idea to go ahead and configure wireless so we can get this headless as soon as possible. Click "Wifi networks" or hit the "w" key to bring up the wireless network configuration menu. Select the appropriate wireless network and enter the proper credentials > OK.
@@ -30,6 +32,8 @@ If you used NOOBS and installed Raspbian with a desktop, you'll eventually be me
 * Select a WiFi Network to connect to > Next
 * Update software by clicking Next, then OK upon completion
 * Click Reboot
+
+## Continued Initial Setup
 
 Open a Terminal for the next set of steps.
 
@@ -56,6 +60,8 @@ Set the root password to something strong (this was already done if you used the
 
 `passwd pi`
 
+## Enable SSH and add the Farmalytics user
+
 Enable and start the SSH daemon
 
 `sudo systemctl enable ssh`
@@ -79,6 +85,8 @@ Now is a good time to verify the IP address and reboot
 You should now be able to SSH into the device! Test and confirm before unplugging from your monitor to save yourself any frustration. The rest of these steps assume you are using the farmalytics account, not root.
 
 # Configure the Sensors
+
+Work in progress...
 
 # Configure Filebeat
 
