@@ -152,7 +152,7 @@ Compile the package with Go
 
 Confirm Filebeat functions by executing the compiled package with the -v (verbose) and -e (print errors to console) flags. If you see no errors, go ahead and stop the process for now.
 
-`./filebeat -v -e
+`./filebeat -v -e`
 
 Let's create a better folder structure that we can use for the package and logging. We'll start by creating some directories
 
