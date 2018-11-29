@@ -21,15 +21,21 @@ It's also a good time to set your language. Hit the "l" key to bring up the lang
 
 Back on the NOOBS menu, select Raspbian to be installed (I assume Raspbian Lite would be a better choice, but for this first run I'll keep a GUI just in case it becomes helpful) > click "Install" or hit the "i" key. Confirm (yes) that existing data on the drive can be overwritten. Be patient as the operating system is installed. This is a good time to grab a beer (or coffee).
 
-Enable and start the SSH daemon
+Click OK to the (hopefully) installation successful message.
 
-`sudo systemctl enable sshd`
+If you used NOOBS and installed Raspbian with a desktop, you'll eventually be met with a desktop and "Welcome to Raspberry Pi" wizard. Click "Next" to get started. 
 
-`sudo systemctl start sshd`
+* Set your Country, Language, and Timezone appropriately > Next
+* Change the password for 'pi' to something strong > Next
+* Select a WiFi Network to connect to > Next
+* Update software by clicking Next, then OK upon completion
+* Click Reboot
 
-Set the root password to something strong
+Open a Terminal for the next set of steps.
 
-`passwd root`
+Update the Raspberry Pi firmware
+
+`sudo rpi-update`
 
 Run the initial Raspberry Pi Configuration Tool
 
@@ -37,21 +43,26 @@ Run the initial Raspberry Pi Configuration Tool
 
 * Choose option 8 to Update the tool
 * Choose option 7, then A1 to expand the filesystem to the entire SD card (if Raspbian was installed using NOOBS this was already done)
-* Choose optoin 2, then N1 to set the hostname
+* Choose option 2, then N1 to set the hostname
+* Select Finish, then Yes to reboot now
 
-Update the Raspberry Pi firmware
-
-`sudo rpi-update`
-
-Update the list of available packages and their versions
+Update the list of available packages and their versions, then install all newer versions of available packages (this was already done if you used the "Welcome to Raspberry Pi" wizard)
 
 `sudo apt-get update`
 
-Install all newer versions of available packages
-
 `sudo apt-get upgrade`
 
-Add a "farmalytics" user for us to use
+Set the root password to something strong (this was already done if you used the "Welcome to Raspberry Pi" wizard)
+
+`passwd pi`
+
+Enable and start the SSH daemon
+
+`sudo systemctl enable ssh`
+
+`sudo systemctl start ssh`
+
+Add a "farmalytics" user for us to use, specify the password then press Enter to use the default for the remaining information prompts
 
 `sudo adduser farmalytics`
 
@@ -66,3 +77,7 @@ Now is a good time to verify the IP address and reboot
 `sudo shutdown -r now`
 
 You should now be able to SSH into the device! Test and confirm before unplugging from your monitor to save yourself any frustration.
+
+# Configure the Sensors
+
+# Configure Filebeat
