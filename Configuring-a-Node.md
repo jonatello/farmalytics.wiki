@@ -116,6 +116,22 @@ You should get a response with a "Temp" and "Humidity" value!
 
 Work in progress...
 
+## Configure the Sunfounder Photoresistor
+
+This is a great guide - https://www.sunfounder.com/learn/lesson-20-photoresistor-module-sensor-kit-v2-0-for-b.html
+
+Clone the Sunfounder software that interfaces with the sensor from Github 
+
+`cd ~`
+
+`git clone https://github.com/sunfounder/SunFounder_SensorKit_for_RPi2.git`
+
+`cd ~/SunFounder_SensorKit_for_RPi2/Python/`
+
+Test the sensor
+
+`sudo python 20_photoresistor.py`
+
 # Configure Filebeat
 
 ## Install python-pip, git, and virtualenv dependencies (they might already be installed)
