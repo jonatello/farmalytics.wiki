@@ -86,6 +86,34 @@ You should now be able to SSH into the device! Test and confirm before unpluggin
 
 # Configure the Sensors
 
+## Configure the AM2302 Temperature/Humidity Sensor
+
+Here's a great guide - https://www.modmypi.com/blog/am2302-temphumidity-sensor
+
+Clone the Adafruit software that interfaces with the sensor from Github
+
+`cd ~`
+
+`git clone https://github.com/adafruit/Adafruit_Python_DHT.git`
+
+`cd Adafruit_Python_DHT`
+
+Install the dependencies
+
+`sudo apt-get install build-essential python-dev`
+
+Install the library for the Adafruit_DHT python module
+
+`sudo python setup.py install`
+
+Test the sensor with a provided example program. In this case we are providing the parameters "2302" because that is the sensor we are using and "4" because that is the GPIO pin we are connecting the sensor to with the yellow wire
+
+`cd examples`
+
+`sudo ./AdafruitDHT.py 2302 4`
+
+You should get a response with a "Temp" and "Humidity" value!
+
 Work in progress...
 
 # Configure Filebeat
