@@ -128,6 +128,16 @@ Clone the Sunfounder software that interfaces with the sensor from Github
 
 `cd ~/SunFounder_SensorKit_for_RPi2/Python/`
 
+Install I2C-tools and SMBus
+
+`sudo apt-get install i2c-tools`
+
+`sudo apt-get install python-smbus`
+
+It might be necessary to enable I2C via raspi-config (select Interface options > I2C > Enable, the restart)
+
+`sudo raspi-config`
+
 Test the sensor
 
 `sudo python 20_photoresistor.py`
