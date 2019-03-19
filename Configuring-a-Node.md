@@ -142,6 +142,30 @@ Test the sensor
 
 `sudo python 20_photoresistor.py`
 
+## Configure the Kuman Soil Moisture Sensor
+
+This is a great guide - https://www.modmypi.com/blog/raspberry-pi-plant-pot-moisture-sensor-with-email-notification-tutorial
+
+Clone the ModMyPi Python script
+
+`git clone git://github.com/jonatello/farmalytics.git`
+
+Test the sensor by running the following, while it is still running, carefully dip the sensor into water (not all the way up to the wiring, but you should see the second LED come on and off while in/out of moisture)
+
+`sudo python Moisture-Sensor/moisture.py`
+
+# Configure Cronjobs
+
+Edit root's cronjobs and add a line for each sensor, for now the assumption is that each sensor will poll once a minute and write to its own log file
+
+`sudo crontab -e`
+
+`* * * * * python SunFounder_SensorKit_for_RPi2/Python/2photoresistor.py`
+
+`* * * * * sudo Adafruit_Python_DHT/examples/AdafruitDHT.py 2302 4`
+
+`* * * * * sudo python Moisture/moisture.py`
+
 # Configure Filebeat
 
 ## Install python-pip, git, and virtualenv dependencies (they might already be installed)
