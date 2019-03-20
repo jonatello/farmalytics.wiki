@@ -42,7 +42,7 @@ Get the Beats sources and go to the filebeat folder
 
 `go get github.com/elastic/beats`
 
-`cd ~/go/src/github.com/elastic/`
+`cd ~/go/src/github.com/elastic/beats`
 
 Checkout the version of Filebeat that matches your Elastic Stack backend (6.4 here)
 
@@ -50,7 +50,7 @@ Checkout the version of Filebeat that matches your Elastic Stack backend (6.4 he
 
 Change to the filebeat directory
 
-`cd beats/filebeat/`
+`cd filebeat/`
 
 Compiling with Go will likely fail due to a memory allocation failure. Let's prevent that by increasing swap memory from 100MB to 1024MB by editing the dphys-swapfile and then enabling swap
 
