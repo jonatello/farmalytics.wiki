@@ -2,7 +2,9 @@ Filebeat will be used to read in the /var/log/farmalytics logs and send them to 
 
 # Configure Filebeat
 
-## Install python-pip, git, and virtualenv dependencies (they might already be installed)
+## Install python-pip, git, and virtualenv dependencies
+
+These might already be installed
 
 `sudo apt-get install python-pip git`
 
