@@ -146,9 +146,9 @@ Test the sensor
 
 This is a great guide - https://www.modmypi.com/blog/raspberry-pi-plant-pot-moisture-sensor-with-email-notification-tutorial
 
-Clone the ModMyPi Python script
+Clone the modified ModMyPi Python script
 
-`git clone git://github.com/jonatello/farmalytics.git`
+`git clone https://github.com/jonatello/farmalytics.git`
 
 Test the sensor by running the following, while it is still running, carefully dip the sensor into water (not all the way up to the wiring, but you should see the second LED come on and off while in/out of moisture)
 
@@ -160,11 +160,11 @@ Edit root's cronjobs and add a line for each sensor, for now the assumption is t
 
 `sudo crontab -e`
 
-`* * * * * python SunFounder_SensorKit_for_RPi2/Python/2photoresistor.py`
+`* * * * * sudo python photoresistor.py >> /var/log/farmalytics/photoresistor.log`
 
-`* * * * * sudo Adafruit_Python_DHT/examples/AdafruitDHT.py 2302 4`
+`* * * * * sudo Adafruit_Python_DHT/examples/AdafruitDHT.py 2302 4 >> /var/log/farmalytics/dht.log`
 
-`* * * * * sudo python Moisture/moisture.py`
+`* * * * * sudo python moisture.py >> /var/log/farmalytics/moisture.log`
 
 # Configure Filebeat
 
