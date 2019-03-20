@@ -21,7 +21,7 @@ Upon the initial boot when NOOBS appears (v2.7 at this time) it's a good idea to
 
 It's also a good time to set your language. Hit the "l" key to bring up the language dropdown, select what is appropriate for you, then hit Enter to set it.
 
-Back on the NOOBS menu, select Raspbian Lite to be installed > click "Install" or hit the "i" key. Confirm (yes) that existing data on the drive can be overwritten. Be patient as the operating system is installed. This is a good time to grab a beer (or coffee).
+Back on the NOOBS menu, select Raspbian to be installed (I assume Raspbian Lite would be a better choice, but for this first run I'll keep a GUI just in case it becomes helpful) > click "Install" or hit the "i" key. Confirm (yes) that existing data on the drive can be overwritten. Be patient as the operating system is installed. This is a good time to grab a beer (or coffee).
 
 Click OK to the (hopefully) installation successful message.
 
