@@ -112,9 +112,7 @@ Test the sensor with a provided example program. In this case we are providing t
 
 `sudo ./AdafruitDHT.py 2302 4`
 
-You should get a response with a "Temp" and "Humidity" value!
-
-Work in progress...
+You should get a response with a "Temp" and "Humidity" value
 
 ## Configure the Sunfounder Photoresistor
 
@@ -124,9 +122,7 @@ Clone the Sunfounder software that interfaces with the sensor from Github
 
 `cd ~`
 
-`git clone https://github.com/sunfounder/SunFounder_SensorKit_for_RPi2.git`
-
-`cd ~/SunFounder_SensorKit_for_RPi2/Python/`
+`git clone https://github.com/jonatello/farmalytics.git`
 
 Install I2C-tools and SMBus
 
@@ -140,31 +136,39 @@ It might be necessary to enable I2C via raspi-config (select Interface options >
 
 Test the sensor
 
-`sudo python 20_photoresistor.py`
+`sudo python ~/farmalytics/photoresistor.py`
 
 ## Configure the Kuman Soil Moisture Sensor
 
 This is a great guide - https://www.modmypi.com/blog/raspberry-pi-plant-pot-moisture-sensor-with-email-notification-tutorial
 
-Clone the modified ModMyPi Python script
+Clone the modified ModMyPi Python script (you can skip this step if you configured the photoresistor as it's in the same repo)
 
 `git clone https://github.com/jonatello/farmalytics.git`
 
 Test the sensor by running the following, while it is still running, carefully dip the sensor into water (not all the way up to the wiring, but you should see the second LED come on and off while in/out of moisture)
 
-`sudo python Moisture-Sensor/moisture.py`
+`sudo python ~/farmalytics/moisture.py`
 
-# Configure Cronjobs
+# Configure logging with cronjobs
+
+Create a folder for logging
+
+`sudo mkdir /var/log/farmalytics`
+
+Copy the logrotate configuration to rotate logs every 7 days
+
+`sudo cp /home/farmalytics/logrotate /etc/logrotate.d/farmalytics`
 
 Edit root's cronjobs and add a line for each sensor, for now the assumption is that each sensor will poll once a minute and write to its own log file
 
 `sudo crontab -e`
 
-`* * * * * sudo python photoresistor.py >> /var/log/farmalytics/photoresistor.log`
+`* * * * * sudo /home/farmalytics/Adafruit_Python_DHT/examples/AdafruitDHT.py 2302 4 >> /var/log/farmalytics/dht.log`
 
-`* * * * * sudo Adafruit_Python_DHT/examples/AdafruitDHT.py 2302 4 >> /var/log/farmalytics/dht.log`
+`* * * * * sudo python /home/farmalytics/farmalytics/photoresistor.py >> /var/log/farmalytics/photoresistor.log`
 
-`* * * * * sudo python moisture.py >> /var/log/farmalytics/moisture.log`
+`* * * * * sudo python /home/farmalytics/farmalytics/moisture.py >> /var/log/farmalytics/moisture.log`
 
 # Configure Filebeat
 
