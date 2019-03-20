@@ -74,7 +74,7 @@ Let's create a better folder structure that we can use for the package and loggi
 
 Move all of our filebeat files and directories into these new directories
 
-`sudo mv filebeat /usr/share/filebeat/bin`
+`sudo mv filebeat /usr/share/filebeat/bin/filebeat`
 
 `sudo mv module /usr/share/filebeat/`
 
@@ -86,9 +86,11 @@ Modify the permissions to 750 and ownership to root:root
 
 `sudo chmod 750 /var/log/filebeat`
 
-`sudo chmod 750 /etc/filebeat/`
+`sudo chmod 750 -R /etc/filebeat/`
 
-`sudo chown -R root:root /usr/share/filebeat/*`
+`sudo chown -R root:root /usr/share/filebeat`
+
+`sudo chown -R root:root /etc/filebeat`
 
 Enable and start the Filebeat service
 
