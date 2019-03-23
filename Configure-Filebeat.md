@@ -118,6 +118,12 @@ We'll want to comment out the "output" and "hosts" directives under Elasticsearc
 
 `sudo sed -i 's/#hosts: \["localhost:5044"\]/hosts: \["logstash.farmalytics.com:5044"\]/' /etc/filebeat/filebeat.yml`
 
+Within the same config, set the log type to be enabled and add our custom log path
+
+`sudo sed -i 's/enabled: false/enabled: true/' /etc/filebeat/filebeat.yml`
+
+`sudo sed -i 's/#- c:\\programdata\\elasticsearch\\logs\\\*/- \/var\/log\/farmalytics\/*.log/' /etc/filebeat/filebeat.yml`
+
 Restart filebeat to use the updated configuration
 
 `systemctl restart filebeat`
