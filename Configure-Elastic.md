@@ -28,6 +28,18 @@ Give it some time for documents to be written, then verify the number of shards/
 
 curl localhost:9200/_cat/indices
 
+## Configure Kibana
+
+Within Kibana it will be useful to configure some different visualizations and build out a dashboard. The fields for the sensors include the following:
+
+* humidity_value
+
+* temperature_value
+
+* photoresistor_value
+
+* moisture_value
+
 ### Troubleshooting
 
 To delete an index (reindex), such as if fields get added/changed, run the following (assuming logstash-* as index name). It should return "acknowledged":true
