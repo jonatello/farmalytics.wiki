@@ -4,6 +4,7 @@ I would love to play with and create guides for a wide range of hardware, but yo
 * DHT22/AM2302 Digital Temperature and Humidity Sensor Module (https://www.adafruit.com/product/393)
 * SunFounder Photoresistor Light Sensor Module (https://www.sunfounder.com/photoresistor-sensor-module.html)
 * Kuman Soil Moisture Sensor Kit (http://www.kumantech.com/kuman-5pcs-soil-moisture-sensor-kit-with-jumer-and-dupont-cables-for-raspberry-pi-arduino-uno-r3-mega-2560-automatic-watering-system-ky70_p0389.html)
+* Digital Loggers Power Relay (https://dlidirect.com/products/iot-power-relay)
 
 # Configure the Hardware
 
