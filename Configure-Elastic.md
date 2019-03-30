@@ -33,11 +33,8 @@ curl localhost:9200/_cat/indices
 Within Kibana it will be useful to configure some different visualizations and build out a dashboard. The fields for the sensors include the following:
 
 * humidity_value
-
 * temperature_value
-
 * photoresistor_value
-
 * moisture_value
 
 ### Troubleshooting
