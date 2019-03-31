@@ -8,7 +8,7 @@ I would love to play with and create guides for a wide range of hardware, but yo
 
 # Configure the Hardware
 
-Set it all up...will add specific wiring steps later
+Use the "Configuring a Node (Hardware)" wiki page
 
 # Configure the Operating System
 
