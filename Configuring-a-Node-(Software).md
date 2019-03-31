@@ -151,6 +151,18 @@ Test the sensor by running the following, while it is still running, carefully d
 
 `sudo python ~/farmalytics/moisture.py`
 
+## Configure the Digital Loggers power relay
+
+clone the Python script (you can skip this step if you configured the other sensors as it's in the same repo)
+
+`git clone https://github.com/jonatello/farmalytics.git`
+
+Test the sensor by running the following, you will want to plug something in such as a light to the "Normally On" outlet
+
+`sudo python ~/farmalytics/power_off.py`
+
+`sudo python ~/farmalytics/power_on.py`
+
 # Configure logging with cronjobs
 
 Create a folder for logging
