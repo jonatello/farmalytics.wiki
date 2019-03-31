@@ -8,7 +8,7 @@ I would love to play with and create guides for a wide range of hardware, but yo
 
 # Configure the Hardware
 
-Use the "Configuring a Node (Hardware)" wiki page
+https://github.com/jonatello/farmalytics/wiki/Configuring-a-Node-(Hardware)
 
 # Configure the Operating System
 
