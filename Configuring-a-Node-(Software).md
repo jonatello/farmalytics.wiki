@@ -182,3 +182,7 @@ Edit root's cronjobs and add a line for each sensor, for now the assumption is t
 `* * * * * sudo python /home/farmalytics/farmalytics/photoresistor.py >> /var/log/farmalytics/photoresistor.log`
 
 `* * * * * sudo python /home/farmalytics/farmalytics/moisture.py >> /var/log/farmalytics/moisture.log`
+
+`0 8 * * * sudo python /home/farmalytics/farmalytics/power_on.py >> /var/log/farmalytics/power.log`
+
+`0 20 * * * sudo python /home/farmalytics/farmalytics/power_off.py >> /var/log/farmalytics/power.log`
