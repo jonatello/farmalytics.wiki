@@ -14,7 +14,7 @@ To be able to upload a template, the index needs to first exist. Log into Kibana
 
 Upload a template from a json file to be used with an index (farmalytics, which can be copied from ~/farmalytics/farmalytics.template.json). In this case the template is modified to set the number of shards to 1 and number of replicas to 0 (as we are using a single node setup with ElasticSearch)
 
-curl -XPUT 'http://localhost:9200/_template/filebeat' -H 'Content-Type: application/json' -d@ '~/farmalytics/farmalytics.template.json'
+`curl -XPUT 'http://localhost:9200/_template/filebeat' -H 'Content-Type: application/json' -d@ '~/farmalytics/farmalytics.template.json'`
 
 Verify the template has been uploaded
 
