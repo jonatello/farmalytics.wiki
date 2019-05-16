@@ -18,15 +18,15 @@ Upload a template from a json file to be used with an index (farmalytics, which 
 
 Verify the template has been uploaded
 
-curl localhost:9200/_cat/templates
+`curl localhost:9200/_cat/templates`
 
 To reindex, delete the existing indices
 
-curl -XDELETE 'localhost:9200/farmalytics-*'
+`curl -XDELETE 'localhost:9200/farmalytics-*'`
 
 Give it some time for documents to be written, then verify the number of shards/replicas is 1/0
 
-curl localhost:9200/_cat/indices
+`curl localhost:9200/_cat/indices`
 
 ## Configure Kibana
 
