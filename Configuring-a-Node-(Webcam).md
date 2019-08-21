@@ -14,6 +14,18 @@ First we will install the package via apt
 
 `sudo apt-get install motion`
 
-Next, edit the configuration (you can also use motion.conf)
+Next we will update the configuration with the following lines (you can also use motion.conf): W
 
-`vi /etc/motion/motion.conf`
+* Enable the daemon
+
+`sed -i 's/daemon off/daemon on/g' /etc/motion/motion.conf`
+
+* Set the framerate to 1500
+
+`sed -i 's/daemon off/daemon on/g' /etc/motion/motion.conf`
+
+e are going to enable the daemon, set the framerate to 1500, set the stream port to 8081, set the stream quality to 100, disable streaming to localhost, disable the web control from localhost, set the quality to 100, set the width and height to 720 x 480, and set post capture to 5.
+
+
+
+Update
