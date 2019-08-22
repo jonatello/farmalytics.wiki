@@ -20,9 +20,9 @@ Next we will update the configuration with the following lines (you can also use
 
 `sudo sed -i 's/daemon off/daemon on/g' /etc/motion/motion.conf`
 
-* Set the framerate to 1500
+* Set the framerate to 30
 
-`sudo sed -i 's/framerate 2/framerate 1500/g' /etc/motion/motion.conf`
+`sudo sed -i 's/framerate 2/framerate 30/g' /etc/motion/motion.conf`
 
 * Set the stream quality to 100
 
