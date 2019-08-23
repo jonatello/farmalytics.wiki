@@ -50,6 +50,10 @@ Next we will update the configuration with the following lines (you can also use
 
 `sudo sed -i 's/post_capture 0/post_capture 5/g' /etc/motion/motion.conf`
 
+* Disable saving pictures to prevent storage from filling up
+
+`sudo sed -i 's/output_pictures off/output_pictures on/g' /etc/motion/motion.conf`
+
 * Enable the motion daemon
 
 `sudo sed -i 's/start_motion_daemon=no/start_motion_daemon=yes/g' /etc/default/motion`
