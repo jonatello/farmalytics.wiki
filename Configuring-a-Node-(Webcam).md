@@ -24,10 +24,6 @@ Next we will update the configuration with the following lines (you can also use
 
 `sudo sed -i 's/framerate 2/framerate 30/g' /etc/motion/motion.conf`
 
-* Set the stream quality to 100
-
-`sudo sed -i 's/stream_quality 50/stream_quality 100/g' /etc/motion/motion.conf`
-
 * Allow streaming from non-localhost
 
 `sudo sed -i 's/stream_localhost on/stream_localhost off/g' /etc/motion/motion.conf`
@@ -36,23 +32,19 @@ Next we will update the configuration with the following lines (you can also use
 
 `sudo sed -i 's/webcontrol_localhost on/webcontrol_localhost off/g' /etc/motion/motion.conf`
 
-* Set jpeg compression quality to 100 percent
-
-`sudo sed -i 's/quality 75/quality 100/g' /etc/motion/motion.conf`
-
 * Set the width to 1280 and height to 720
 
 `sudo sed -i 's/width 320/width 1280/g' /etc/motion/motion.conf`
 
 `sudo sed -i 's/height 240/height 720/g' /etc/motion/motion.conf`
 
-* Set the post capture to 5 frames
-
-`sudo sed -i 's/post_capture 0/post_capture 5/g' /etc/motion/motion.conf`
-
 * Disable saving pictures to prevent storage from filling up
 
 `sudo sed -i 's/output_pictures off/output_pictures on/g' /etc/motion/motion.conf`
+
+* Set motion threshold so that it never triggers
+
+`sudo sed -i 's/theshold 1500/threshold 2147483647/g' /etc/motion/motion.conf`
 
 * Enable the motion daemon
 
