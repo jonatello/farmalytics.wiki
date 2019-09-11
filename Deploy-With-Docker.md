@@ -3,7 +3,7 @@
 The goal of the Docker folder is to make the setup and configuration of the Raspberry Pi nodes and the ELK stack as simple as possible.
 
 ## Raspberry Pi Node
-1. Follow the steps in [Configuring a Node](https://github.com/jonatello/farmalytics/wiki/Configuring-a-Node-(Software)) to do the initial setup of the Raspberry Pi
+1. Follow the steps under [Configuring the Operating System](https://github.com/jonatello/farmalytics/wiki/Configuring-a-Node-(Software)#configure-the-operating-system) to do the initial setup of the Raspberry Pi
 2. Download the Farmalytics repo
     1. Install Git `sudo apt-get install git -y`
     2. Pull the repo `git pull https://github.com/jonatello/farmalytics.git`
