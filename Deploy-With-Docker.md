@@ -39,3 +39,4 @@ The goal of the Docker folder is to make the setup and configuration of the Rasp
 5. Run the container in attached mode to make sure there are no errors `docker-compose up`
 6. Bring down the container with ctrl+c
 7. Run the container in daemon mode `docker-compose up -d`
+8. Go to http://docker_host:5601 to view and configure Kibana (it may take a few minutes for it to finish initializing)
