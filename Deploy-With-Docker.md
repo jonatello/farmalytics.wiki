@@ -14,8 +14,8 @@ The goal of the Docker folder is to make the setup and configuration of the Rasp
     3. Execute the build script `./build_filebeat.sh` (this step can take a while and gives little progress information)
 4. Update the filebeat config
     1. Using your favorite text editor, update "hosts" IP in `filebeat.yml` to point to your ELK stack
-5. Update the sensor config file
-    1. Using your favorite text editor, update the information in `farmalytics/config.py`
+5. Update the environment variables file (contains sensor, OpenWeather API, and timezone vars)
+    1. Using your favorite text editor, update the information in `farmalytics.env`
 6. Update the motion config file
     1. Using your favorite text editor, update the config information in `motion/motion.conf`
 7. Install Docker
