@@ -12,13 +12,11 @@ The goal of the Docker folder is to make the setup and configuration of the Rasp
     1. Install Golang `sudo apt-get install golang -y`
     2. Make the build script executable `chmod +x build_filebeat.sh`
     3. Execute the build script `./build_filebeat.sh` (this step can take a while and gives little progress information)
-4. Update the filebeat config
-    1. Using your favorite text editor, update "hosts" IP in `filebeat.yml` to point to your ELK stack
-5. Update the environment variables file (contains sensor, OpenWeather API, and timezone vars)
+4. Update the environment variables file (contains sensor, OpenWeather API, and timezone vars)
     1. Using your favorite text editor, update the information in `farmalytics.env`
-6. Update the motion config file
+5. Update the motion config file
     1. Using your favorite text editor, update the config information in `motion/motion.conf`
-7. Install Docker
+6. Install Docker
     1. Install python and pip `sudo apt install -y python python-pip libffi-dev python-backports.ssl-match-hostname`
     2. Download Docker install script `curl -sSL https://get.docker.com | sh`
     3. Add current user to be able to run Docker commands without sudo `sudo usermod -aG docker $(whoami)`
