@@ -21,10 +21,10 @@ The goal of the Docker folder is to make the setup and configuration of the Rasp
     2. Download Docker install script `curl -sSL https://get.docker.com | sh`
     3. Add current user to be able to run Docker commands without sudo `sudo usermod -aG docker $(whoami)`
     4. Install docker-compose `sudo pip install docker-compose`
-8. Build comtainers `docker-compose build`
-9. Run the containers in attached mode to make sure there are no errors `docker-compose up`
-10. Bring down the containers with ctrl+c
-11. Run the containers in daemon mode `docker-compose up -d`
+7. Build containers `docker-compose build`
+8. Run the containers in attached mode to make sure there are no errors `docker-compose up`
+9. Bring down the containers with ctrl+c
+10. Run the containers in daemon mode `docker-compose up -d`
 
 ## Elastic Stack Node
 1. Download the Farmalytics repo
