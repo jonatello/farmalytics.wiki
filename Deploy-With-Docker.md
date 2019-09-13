@@ -12,7 +12,7 @@ The goal of the Docker folder is to make the setup and configuration of the Rasp
     1. Install Golang `sudo apt-get install golang -y`
     2. Make the build script executable `chmod +x build_filebeat.sh`
     3. Execute the build script `./build_filebeat.sh` (this step can take a while and gives little progress information)
-4. Update the environment variables file (contains sensor, OpenWeather API, and timezone vars)
+4. Update the environment variables file
     1. Using your favorite text editor, update the information in `farmalytics.env`
 5. Update the motion config file
     1. Using your favorite text editor, update the config information in `motion/motion.conf`
