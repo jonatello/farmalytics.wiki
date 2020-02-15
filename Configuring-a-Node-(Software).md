@@ -131,7 +131,7 @@ Install I2C-tools and SMBus
 
 `sudo apt-get install python-smbus`
 
-It might be necessary to enable I2C via raspi-config (select Interface options > I2C > Enable, the restart)
+It might be necessary to enable I2C via raspi-config (select Interfacing options > I2C > Enable, then restart)
 
 `sudo raspi-config`
 
