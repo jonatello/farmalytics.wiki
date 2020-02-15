@@ -101,7 +101,7 @@ Clone the Adafruit software that interfaces with the sensor from Github
 
 Install the dependencies
 
-`sudo apt-get install build-essential python-dev`
+`sudo apt-get install build-essential python-dev python-setuptools`
 
 Install the library for the Adafruit_DHT python module
 
