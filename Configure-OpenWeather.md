@@ -27,7 +27,7 @@ A simpler approach might be to use the Http_poller module in Logstash. Essential
 `# input for OWM
     http_poller {
         urls => {
-            owm => "https://api.openweathermap.org/data/2.5/weather?id=4481046&APPID=4457c426cfbaaaa60a549825b94cf59e&units=imperial"
+            owm => "https://api.openweathermap.org/data/2.5/weather?id=CITY_ID&APPID=API_KEY&units=imperial"
         }
         request_timeout => 20
         schedule => { every =>"60s" }
