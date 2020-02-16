@@ -92,6 +92,10 @@ Modify the permissions to 750 and ownership to root:root
 
 `sudo chown -R root:root /etc/filebeat`
 
+Create the filebeat.service using 'filebeat.service' from code at the following location
+
+`sudo vi /lib/systemd/system/filebeat.service`
+
 Enable and start the Filebeat service
 
 `systemctl enable filebeat`
