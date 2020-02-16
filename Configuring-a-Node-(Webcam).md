@@ -8,6 +8,8 @@ All we need to do here is connect the USB webcam to the micro USB port on the Pi
 
 `lsusb`
 
+If using a Raspberry Pi camera (non-USB) you can enable it via 'raspi-config' and then selecting "Interfacing Options" > "Camera" > "Enabled"
+
 # Configure Motion
 
 First we will install the package via apt
