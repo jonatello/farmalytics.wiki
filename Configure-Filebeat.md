@@ -110,7 +110,7 @@ Verify it's running and not failed
 
 Configure Filebeat via filebeat.yml
 
-`vi /etc/filebeat.yml`
+`vi /etc/filebeat/filebeat.yml`
 
 We'll want to comment out the "output" and "hosts" directives under Elasticsearch output, then uncomment the same under Logstash output. We then need to specify the Logstash host from the default "localhost" (replace "logstash.farmalytics.com" appropriately).
 
