@@ -172,7 +172,7 @@ Create a folder for logging
 
 Copy the logrotate configuration to rotate logs every 7 days
 
-`sudo cp /home/farmalytics/logrotate /etc/logrotate.d/farmalytics`
+`sudo cp /home/farmalytics/farmalytics/logrotate /etc/logrotate.d/farmalytics`
 
 Edit root's cronjobs and add a line for each sensor, for now the assumption is that each sensor will poll once a minute and write to its own log file, except for the power which will turn on at 8AM and turn off at 8PM.
 
