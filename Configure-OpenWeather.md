@@ -22,7 +22,7 @@ Save these to a log to be consumed with Logstash or use one of the many other me
 
 # Configure with Logstash via Http_poller
 
-A simpler approach might be to use the Http_poller module in Logstash. Essentially logstash.conf just needs the following added within the existing Input block
+A simpler approach might be to use the Http_poller module in Logstash. Essentially logstash.conf just needs the following added within the existing Input block (replace 'CITY_ID' and 'API_KEY' appropriately)
 
 `# input for OWM
     http_poller {
