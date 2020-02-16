@@ -16,7 +16,7 @@ First we will install the package via apt
 
 `sudo apt-get install motion`
 
-Next we will update the configuration with the following lines (you can also use motion.conf): W
+Next we will update the configuration with the following lines (you can also use motion.conf):
 
 * Enable the daemon
 
