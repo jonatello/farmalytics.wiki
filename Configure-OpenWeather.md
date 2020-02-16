@@ -6,10 +6,14 @@ To use Open Weather Map's API you must first register for an account, after that
 
 # Configure
 
-Install Python
+Install Python and the Requests module
 
-`pkg install python`
+`pkg install python py37-requests`
 
 Place the outside.py script in the root folder (/root)
 
-Replace the APPID and CITYID placeholders with the actual values.
+Replace the APPID and CITYID placeholders with the actual values, they're currently setup to be used as environmental variables 'OW_CITY_ID' and 'OW_API_KEY'
+
+Test running the script and verify Temp and Humidity values are returned
+
+`python ./outside.py`
