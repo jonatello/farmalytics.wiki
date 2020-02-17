@@ -1,6 +1,6 @@
 Metric will be used to poll for metrics on the nodes and send them to the Elastic Stack
 
-# Configure Filebeat
+# Configure Metricbeat
 
 Install python-pip, git, and virtualenv dependencies
 
@@ -52,9 +52,9 @@ Change to the metricbeat directory
 
 `cd metricbeat/`
 
-Compiling with Go will likely fail due to a memory allocation failure. Let's prevent that by increasing swap memory from 100MB to 1024MB by editing the dphys-swapfile and then enabling swap
+Compiling with Go will likely fail due to a memory allocation failure. Let's prevent that by increasing swap memory from 100MB to 1256MB by editing the dphys-swapfile and then enabling swap
 
-`sudo sed -i 's/100/1024/' /etc/dphys-swapfile`
+`sudo sed -i 's/100/1256/' /etc/dphys-swapfile`
 
 `sudo dphys-swapfile setup`
 
@@ -70,63 +70,58 @@ Confirm Metricbeat functions by executing the compiled package with the -v (verb
 
 Let's create a better folder structure that we can use for the package and logging. We'll start by creating some directories
 
-`sudo mkdir /usr/share/metric /usr/share/metricbeat/bin /etc/metricbeat /var/log/metricbeat /var/lib/metricbeat`
+`sudo mkdir /usr/share/metricbeat /usr/share/metricbeat/bin /etc/metricbeat /var/log/metricbeat /var/lib/metricbeat`
 
-Move all of our filebeat files and directories into these new directories
+Move all of our metricbeat files and directories into these new directories
 
-sudo mv filebeat /usr/share/filebeat/bin/filebeat
+`sudo mv metricbeat /usr/share/metricbeat/bin/metricbeat`
 
-sudo mv module /usr/share/filebeat/
+`sudo mv module /usr/share/metricbeat/`
 
-sudo mv modules.d/ /etc/filebeat/
+`sudo mv modules.d/ /etc/metricbeat/`
 
-sudo cp filebeat.yml /etc/filebeat/filebeat.yml
+`sudo cp metricbeat.yml /etc/metricbeat/metricbeat.yml`
 
 Modify the permissions to 750 and ownership to root:root
 
-sudo chmod 750 /var/log/filebeat
+`sudo chmod 750 /var/log/metricbeat`
 
-sudo chmod 750 -R /etc/filebeat/
+`sudo chmod 750 -R /etc/metricbeat/`
 
-sudo chown -R root:root /usr/share/filebeat
+`sudo chown -R root:root /usr/share/metricbeat`
 
-sudo chown -R root:root /etc/filebeat
+`sudo chown -R root:root /etc/metricbeat`
 
-Create the filebeat.service using 'filebeat.service' from code at the following location
+Create the metricbeat.service using 'metricbeat.service' from code at the following location
 
-sudo vi /lib/systemd/system/filebeat.service
+`sudo vi /lib/systemd/system/metricbeat.service`
 
-Enable and start the Filebeat service
+Enable and start the Metricbeat service
 
-systemctl enable filebeat
+`systemctl enable metricbeat`
 
-systemctl start filebeat
+`systemctl start metricbeat`
 
 Verify it's running and not failed
 
-systemctl status filebeat
-Configure Filebeat
+`systemctl status metricbeat`
 
-Configure Filebeat via filebeat.yml
+# Configure Metricbeat
 
-vi /etc/filebeat/filebeat.yml
+Configure Metricbeat via metricbeat.yml
+
+vi /etc/metricbeat/metriceat.yml
 
 We'll want to comment out the "output" and "hosts" directives under Elasticsearch output, then uncomment the same under Logstash output. We then need to specify the Logstash host from the default "localhost" (replace "logstash.farmalytics.com" appropriately).
 
-sudo sed -i 's/output.elasticsearch/#output.elasticsearch/' /etc/filebeat/filebeat.yml
+`sudo sed -i 's/output.elasticsearch/#output.elasticsearch/' /etc/metricbeat/metricbeat.yml`
 
-sudo sed -i 's/hosts: \["localhost:9200"\]/#hosts:\["localhost:9200"\]/' /etc/filebeat/filebeat.yml
+`sudo sed -i 's/hosts: \["localhost:9200"\]/#hosts:\["localhost:9200"\]/' /etc/metricbeat/metricbeat.yml`
 
-sudo sed -i 's/#output.logstash/output.logstash/' /etc/filebeat/filebeat.yml
+`sudo sed -i 's/#output.logstash/output.logstash/' /etc/metricbeat/metricbeat.yml`
 
-sudo sed -i 's/#hosts: \["localhost:5044"\]/hosts: \["logstash.farmalytics.com:5044"\]/' /etc/filebeat/filebeat.yml
+`sudo sed -i 's/#hosts: \["localhost:5044"\]/hosts: \["logstash.farmalytics.com:5044"\]/' /etc/metricbeat/metricbeat.yml`
 
-Within the same config, set the log type to be enabled and add our custom log path
+Restart metricbeat to use the updated configuration
 
-sudo sed -i 's/enabled: false/enabled: true/' /etc/filebeat/filebeat.yml
-
-sudo sed -i 's/#- c:\\programdata\\elasticsearch\\logs\\\*/- \/var\/log\/farmalytics\/*.log/' /etc/filebeat/filebeat.yml
-
-Restart filebeat to use the updated configuration
-
-systemctl restart filebeat
+`systemctl restart metricbeat`
