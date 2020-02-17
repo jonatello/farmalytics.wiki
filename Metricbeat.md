@@ -1,6 +1,6 @@
 Metric will be used to poll for metrics on the nodes and send them to the Elastic Stack
 
-# Configure Metricbeat
+# Install Metricbeat
 
 Install python-pip, git, and virtualenv dependencies
 
