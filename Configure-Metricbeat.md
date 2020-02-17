@@ -125,3 +125,23 @@ We'll want to comment out the "output" and "hosts" directives under Elasticsearc
 Restart metricbeat to use the updated configuration
 
 `systemctl restart metricbeat`
+
+# Load the Kibana Dashboards
+
+In order for the data to be useful, it needs to be presented in a useful way...hence Kibana dashboards. I had quite the struggle with this part given the specific version of my stack (6.4.2) and the oddness of getting specific versions of Beats on the systems I'm using (Raspberry Pi's and FreeBSD). What I eventually did on the FreeBSD jail with Kibana installed is the following
+
+Install the latest version of Beats
+
+`pkg install beats`
+
+Download and extract the 6.4.2 version of Beats directly from Elastic(Linux version in this case)
+
+`curl -L -O https://artifacts.elastic.co/downloads/beats/metricbeat/metricbeat-6.4.2-linux-x86_64.tar.gz`
+
+`tar xzvf metricbeat-6.4.2-linux-x86_64.tar.gz`
+
+`cd metricbeat-6.4.2-linux-x86_64`
+
+Run Metricbeat using the default jail path to metricbeat.yml, it will detect the "kibana/6" directory in the current directory and upload them appropriately
+
+`metricbeat setup --dashboards -c /usr/local/etc/metricbeat.yml`
