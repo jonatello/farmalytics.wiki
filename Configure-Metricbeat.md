@@ -148,14 +148,8 @@ Run Metricbeat using the default jail path to metricbeat.yml, it will detect the
 
 `metricbeat setup --dashboards -c /usr/local/etc/metricbeat.yml`
 
-On version 6.4.2, there appears to be a field mapping issue with beat.name, where it needs "fielddata" to be set to true in order for visuals to work. Use the Dev Tools in Kibana to execute the following
+## Load the Elasticsearch Template
 
-`PUT metricbeat-*/_mapping/doc
-{
-  "properties": {
-    "beat.name": { 
-      "type":     "text",
-      "fielddata": true
-    }
-  }
-}`
+Use metricbeat.template.json in this repo for 6.4.2 specifically as well as the shard settings, this also uses the "metricbeat-*" index. Assuming you are on the server running Elastic, run the following
+
+`curl -XPUT 'http://localhost:9200/_template/metricbeat' -H 'Content-Type: application/json' -d@"metricbeat.template.json"`
