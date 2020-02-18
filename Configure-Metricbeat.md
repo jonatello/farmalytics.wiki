@@ -110,7 +110,7 @@ Verify it's running and not failed
 
 Configure Metricbeat via metricbeat.yml
 
-vi /etc/metricbeat/metriceat.yml
+`vi /etc/metricbeat/metriceat.yml`
 
 We'll want to comment out the "output" and "hosts" directives under Elasticsearch output, then uncomment the same under Logstash output. We then need to specify the Logstash host from the default "localhost" (replace "logstash.farmalytics.com" appropriately).
 
