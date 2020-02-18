@@ -120,7 +120,9 @@ We'll want to comment out the "output" and "hosts" directives under Elasticsearc
 
 `sudo sed -i 's/#output.logstash/output.logstash/' /etc/metricbeat/metricbeat.yml`
 
-`sudo sed -i 's/#hosts: \["localhost:5044"\]/hosts: \["logstash.farmalytics.com:5044"\]/' /etc/metricbeat/metricbeat.yml`
+In this case Logstash is configured to filter on Metricbeat traffic on port 5045, so we'll configure that instead of the default 5044
+
+`sudo sed -i 's/#hosts: \["localhost:5044"\]/hosts: \["logstash.farmalytics.com:5045"\]/' /etc/metricbeat/metricbeat.yml`
 
 Restart metricbeat to use the updated configuration
 
