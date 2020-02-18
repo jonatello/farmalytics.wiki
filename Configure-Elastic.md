@@ -37,6 +37,10 @@ Within Kibana it will be useful to configure some different visualizations and b
 * photoresistor_value
 * moisture_value
 
+## Configure IPFW
+
+Configure ipfw using the ipfw.rules file within this code repo
+
 ### Troubleshooting
 
 To delete an index (reindex), such as if fields get added/changed, run the following (assuming logstash-* as index name). It should return "acknowledged":true
