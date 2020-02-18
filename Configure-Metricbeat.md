@@ -147,3 +147,15 @@ Download and extract the 6.4.2 version of Beats directly from Elastic(Linux vers
 Run Metricbeat using the default jail path to metricbeat.yml, it will detect the "kibana/6" directory in the current directory and upload them appropriately
 
 `metricbeat setup --dashboards -c /usr/local/etc/metricbeat.yml`
+
+On version 6.4.2, there appears to be a field mapping issue with beat.name, where it needs "fielddata" to be set to true in order for visuals to work. Use the Dev Tools in Kibana to execute the following
+
+`PUT metricbeat-*/_mapping/doc
+{
+  "properties": {
+    "beat.name": { 
+      "type":     "text",
+      "fielddata": true
+    }
+  }
+}`
