@@ -98,13 +98,13 @@ Create the filebeat.service using 'filebeat.service' from code at the following 
 
 Enable and start the Filebeat service
 
-`systemctl enable filebeat`
+`sudo systemctl enable filebeat`
 
-`systemctl start filebeat`
+`sudo systemctl start filebeat`
 
 Verify it's running and not failed
 
-`systemctl status filebeat`
+`sudo systemctl status filebeat`
 
 ## Configure Filebeat
 
@@ -130,4 +130,4 @@ Within the same config, set the log type to be enabled and add our custom log pa
 
 Restart filebeat to use the updated configuration
 
-`systemctl restart filebeat`
+`sudo systemctl restart filebeat`
