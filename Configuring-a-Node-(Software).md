@@ -62,6 +62,10 @@ Set the root password to something strong (this was already done if you used the
 
 `passwd pi`
 
+Go ahead and install git, as it will be used to pull down the repos
+
+`sudo apt-get install git`
+
 ## Enable SSH and add the Farmalytics user
 
 Enable and start the SSH daemon
