@@ -98,13 +98,13 @@ Create the metricbeat.service using 'metricbeat.service' from code at the follow
 
 Enable and start the Metricbeat service
 
-`systemctl enable metricbeat`
+`sudo systemctl enable metricbeat`
 
-`systemctl start metricbeat`
+`sudo systemctl start metricbeat`
 
 Verify it's running and not failed
 
-`systemctl status metricbeat`
+`sudo systemctl status metricbeat`
 
 # Configure Metricbeat
 
@@ -126,7 +126,7 @@ In this case Logstash is configured to filter on Metricbeat traffic on port 5045
 
 Restart metricbeat to use the updated configuration
 
-`systemctl restart metricbeat`
+`sudo systemctl restart metricbeat`
 
 # Load the Kibana Dashboards
 
