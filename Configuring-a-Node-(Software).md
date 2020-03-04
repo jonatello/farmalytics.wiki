@@ -138,7 +138,7 @@ It might be necessary to enable I2C via raspi-config (select Interfacing options
 
 `sudo raspi-config`
 
-Test the sensor (you will probably need to update the GPIO pin) 
+Test the sensor
 
 `sudo python ~/farmalytics/photoresistor.py`
 
