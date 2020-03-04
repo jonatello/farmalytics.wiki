@@ -132,9 +132,7 @@ Clone the Sunfounder software that interfaces with the sensor from Github
 
 Install I2C-tools and SMBus
 
-`sudo apt-get install i2c-tools`
-
-`sudo apt-get install python-smbus`
+`sudo apt-get install i2c-tools python-smbus`
 
 It might be necessary to enable I2C via raspi-config (select Interfacing options > I2C > Enable, then restart)
 
