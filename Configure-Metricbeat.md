@@ -2,7 +2,7 @@ Metric will be used to poll for metrics on the nodes and send them to the Elasti
 
 # Install Metricbeat
 
-Install python-pip, git, and virtualenv dependencies
+## Install python-pip, git, and virtualenv dependencies
 
 These might already be installed
 
@@ -10,7 +10,7 @@ These might already be installed
 
 `sudo pip install virtualenv`
 
-Install Go version > 1.7
+## Install Go version > 1.7
 
 Raspbian has a package for Go 1.7 but this will cause issues with Beats, which is written using Go. Grab the latest ARMv6 package from https://golang.org/dl/ (as of right now, 11.2)
 
@@ -32,7 +32,7 @@ Set this path in the user profiles and root for persistence
 
 `sudo ln -s /usr/local/go/bin/go /usr/bin/go`
 
-Install and configure Metricbeat
+## Install and configure Metricbeat
 
 Set the root path for Go to use
 
