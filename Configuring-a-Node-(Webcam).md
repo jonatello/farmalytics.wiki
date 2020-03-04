@@ -22,7 +22,7 @@ Next we will update the configuration with the following lines (you can also use
 
 `sudo sed -i 's/daemon off/daemon on/g' /etc/motion/motion.conf`
 
-* Set the framerate to 30
+* Set the framerate to 30 if desired (I skip this since they're still images)
 
 `sudo sed -i 's/framerate 2/framerate 30/g' /etc/motion/motion.conf`
 
@@ -46,16 +46,14 @@ Next we will update the configuration with the following lines (you can also use
 
 * Set motion threshold so that it never triggers
 
-`sudo sed -i 's/theshold 1500/threshold 2147483647/g' /etc/motion/motion.conf`
-
-* Enable the motion daemon
-
-`sudo sed -i 's/start_motion_daemon=no/start_motion_daemon=yes/g' /etc/default/motion`
+`sudo sed -i 's/threshold 1500/threshold 2147483647/g' /etc/motion/motion.conf`
 
 There are many different configuration changes and tweaks that can be made for Motion, I won't attempt to cover them all here but this is a good reference - https://motion-project.github.io/motion_config.html#basic_setup_picam
 
-Restart the daemon
+Enable and start the daemon
 
-`service motion restart`
+`sudo systemctl enable motion`
+
+`sudo systemctl start motion`
 
 Now that the daemon is started we can browse to the IP on port 8080 and 8081 to view the output of the webcam.
