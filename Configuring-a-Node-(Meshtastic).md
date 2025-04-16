@@ -33,6 +33,8 @@ Enable SPI and I²C support
 
 Update primary meshtastic configuration within /etc/meshtastic/config.yaml
 
+`sudo sed -i 's/#  I2CDevice/  I2CDevice/g' /etc/meshtasticd/config.yaml`
+
 Add device configuration specific for the RFM95W
 
 `wget https://raw.githubusercontent.com/jonatello/farmalytics/refs/heads/master/lora-Adafruit-RFM9x.yaml`
