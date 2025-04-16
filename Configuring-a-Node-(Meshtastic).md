@@ -30,3 +30,7 @@ Enable SPI and I²C support
 `echo 'dtparam=spi=on' | sudo tee -a /boot/firmware/config.txt`
 
 `echo 'dtparam=i2c_arm=on' | sudo tee -a /boot/firmware/config.txt`
+
+Update primary meshtastic configuration within /etc/meshtastic/config.yaml
+
+Add device configuration specific for the RFM95W
