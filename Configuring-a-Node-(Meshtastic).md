@@ -33,9 +33,23 @@ Enable SPI and I²C support
 
 # Configure Meshtastic
 
-Update primary meshtastic configuration within /etc/meshtastic/config.yaml
+Enable I²C detection
 
 `sudo sed -i 's/#  I2CDevice/  I2CDevice/g' /etc/meshtasticd/config.yaml`
+
+Enable the Webserver for device management
+
+`sudo sed -i 's/#  Port/  Port/g' /etc/meshtasticd/config.yaml`
+
+`sudo sed -i 's/#  RootPath/  RootPath/g' /etc/meshtasticd/config.yaml`
+
+`sudo sed -i 's/#  SSLKey/  SSLKey/g' /etc/meshtasticd/config.yaml`
+
+`sudo sed -i 's/#  SSLCert/  SSLCert/g' /etc/meshtasticd/config.yaml`
+
+Enable the MAC Address Source for wlan0 (assuming it's using wireless)
+
+`sudo sed -i 's/#  MACAddressSource: eth0/  MACAddressSource: wlan0/g' /etc/meshtasticd/config.yaml`
 
 Add device configuration specific for the RFM95W
 
