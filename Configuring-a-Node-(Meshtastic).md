@@ -9,7 +9,7 @@ https://github.com/jonatello/farmalytics/wiki/Configuring-a-Node-(Software)
 
 Ensure it is running Raspbian 12 (bookworm)
 
-# Configure Meshtastic
+# Install Meshtastic
 
 This guide is a great starting place and includes supported hardware - https://meshtastic.org/docs/hardware/devices/linux-native-hardware/
 
@@ -30,6 +30,8 @@ Enable SPI and I²C support
 `echo 'dtparam=spi=on' | sudo tee -a /boot/firmware/config.txt`
 
 `echo 'dtparam=i2c_arm=on' | sudo tee -a /boot/firmware/config.txt`
+
+# Configure Meshtastic
 
 Update primary meshtastic configuration within /etc/meshtastic/config.yaml
 
