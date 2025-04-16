@@ -3,6 +3,21 @@ In this example I'm using a Raspberry Pi Zero W with an Adafruit RFM95W bonnet i
 * Raspberry Pi Zero W (https://www.raspberrypi.org/products/raspberry-pi-zero-w/)
 * Adafruit Lora Radio bonnet with OLED - RFM95W (https://www.adafruit.com/product/4074)
 
-# Configure the Operating System:
+# Configure the Operating System
 
 https://github.com/jonatello/farmalytics/wiki/Configuring-a-Node-(Software)
+
+Ensure it is running Raspbian 12 (bookworm)
+
+# Configure Meshtastic
+
+This guide is a great starting place and includes supported hardware - https://meshtastic.org/docs/hardware/devices/linux-native-hardware/
+
+The following steps should all be done within the terminal:
+
+Add the meshtastic repository and install meshtasticd
+
+`echo 'deb http://download.opensuse.org/repositories/network:/Meshtastic:/beta/Raspbian_12/ /' | sudo tee /etc/apt/sources.list.d/network:Meshtastic:beta.list`
+`curl -fsSL https://download.opensuse.org/repositories/network:Meshtastic:beta/Raspbian_12/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/network_Meshtastic_beta.gpg > /dev/null`
+`sudo apt update`
+`sudo apt install meshtasticd`
