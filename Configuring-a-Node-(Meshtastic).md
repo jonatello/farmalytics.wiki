@@ -62,3 +62,31 @@ Enable the meshtasticd service to start on boot and restart it due to new config
 `sudo systemctl enable meshtasticd`
 
 `sudo systemctl restart meshtasticd`
+
+# Configure Meshtastic CLI
+
+The CLI will be used for interfacing with Meshtastic via the Raspberry Pi terminal.
+
+First, setup a Python Virtual Environment - https://learn.adafruit.com/python-virtual-environment-usage-on-raspberry-pi/basic-venv-usage
+
+`sudo apt install python3.11-venv`
+
+In this case we're calling it "meshtastic"
+
+`python3 -m venv meshtastic`
+
+Enter the virtual environment
+
+`source meshtastic/bin/activate`
+
+Next, we can install the CLI within the virtual environment - https://meshtastic.org/docs/software/python/cli/installation/
+
+`pip3 install --upgrade pytap2`
+
+`pip3 install --upgrade "meshtastic[cli]"`
+
+To exit the virtual environment, use the following command
+
+`deactivate`
+
+For a reference of available Meshtastic CLI commands, see https://meshtastic.org/docs/software/python/cli/
