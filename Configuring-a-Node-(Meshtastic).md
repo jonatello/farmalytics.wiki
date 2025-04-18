@@ -90,3 +90,17 @@ To exit the virtual environment, use the following command
 `deactivate`
 
 For a reference of available Meshtastic CLI commands, see https://meshtastic.org/docs/software/python/cli/
+
+# Extending functionality
+
+As a proof of concept I would like to be able to transfer an image over Meshtastic. These are scratch notes until I've gotten it fully functioning.
+
+Install dependencies
+
+`sudo apt install jpegoptim libjpeg-progs python3-pip imagemagick`
+
+`pip3 install zopfli`
+
+The scripts for a sending node...
+
+The scripts for a receiving node...
