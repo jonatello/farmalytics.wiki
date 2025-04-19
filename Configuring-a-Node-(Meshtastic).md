@@ -85,7 +85,9 @@ Enter the virtual environment
 
 Next, we can install the CLI within the virtual environment - https://meshtastic.org/docs/software/python/cli/installation/
 
-`pip3 install --upgrade pytap2`
+I don't understand why I have to use sudo here...
+
+`sudo pip3 install --upgrade pytap2`
 
 `pip3 install --upgrade "meshtastic[cli]"`
 
