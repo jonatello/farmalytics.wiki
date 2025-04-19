@@ -71,6 +71,10 @@ First, setup a Python Virtual Environment - https://learn.adafruit.com/python-vi
 
 `sudo apt install python3.11-venv`
 
+Install pip
+
+`sudo apt install python3-pip`
+
 In this case we're calling it "meshtastic"
 
 `python3 -m venv meshtastic`
