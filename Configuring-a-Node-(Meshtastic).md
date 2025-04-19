@@ -55,7 +55,7 @@ Add device configuration specific for the RFM95W
 
 `wget https://raw.githubusercontent.com/jonatello/farmalytics/refs/heads/master/lora-Adafruit-RFM9x.yaml`
 
-`sudo mv ./lora-Adafruit-RFM9x.yaml /etc/meshtastic/config.d/`
+`sudo mv ./lora-Adafruit-RFM9x.yaml /etc/meshtasticd/config.d/`
 
 Enable the meshtasticd service to start on boot and restart it due to new configuration changes
 
