@@ -106,8 +106,9 @@ Install dependencies
 `pip3 install zopfli`
 
 The scripts for a sending node...
-optimize_compress_zip_base64encode_jpg.sh
-meshtastic_send.py
+
+* optimize_compress_zip_base64encode_jpg.sh
+*meshtastic_send.py
 
 These are leveraged within send_batch.sh which can be run on a schedule to send the images over Meshtastic
 
