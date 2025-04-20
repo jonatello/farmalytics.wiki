@@ -50,7 +50,7 @@ Next we will update the configuration with the following lines (you can also use
 
 * Enable the daemon to start
 
-`sudo sed -i 's/start_motion_daemon=no/start_motion_daemon=yes/g' /etc/default/motion`
+`sudo sed -i 's/start_motion_daemon=no/start_motion_daemon=yes/g' /etc/motion/motion.conf`
 
 There are many different configuration changes and tweaks that can be made for Motion, I won't attempt to cover them all here but this is a good reference - https://motion-project.github.io/motion_config.html#basic_setup_picam
 
