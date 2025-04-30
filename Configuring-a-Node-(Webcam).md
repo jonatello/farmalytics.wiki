@@ -18,7 +18,7 @@ First we will install the package via apt
 
 Next we will update the configuration with the following lines (you can also use motion.conf):
 
-* Enable the daemon
+* Enable the daemon (skip this step for Bookworm, was only necessary in previous versions)
 
 `sudo sed -i 's/daemon off/daemon on/g' /etc/motion/motion.conf`
 
