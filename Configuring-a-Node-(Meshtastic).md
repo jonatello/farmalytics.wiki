@@ -101,7 +101,7 @@ As a proof of concept I would like to be able to transfer an image over Meshtast
 
 Install dependencies
 
-`sudo apt install jpegoptim libjpeg-progs python3-pip imagemagick`
+`sudo apt install jpegoptim libjpeg-progs python3-pip imagemagick jp2a`
 
 `pip3 install zopfli`
 
