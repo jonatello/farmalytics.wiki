@@ -103,7 +103,7 @@ Install dependencies
 
 `sudo apt install jpegoptim libjpeg-progs python3-pip imagemagick`
 
-`pip3 install zopfli art`
+`pip3 install zopfli`
 
 The scripts for a sending node...
 
