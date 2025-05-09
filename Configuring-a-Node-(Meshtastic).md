@@ -97,24 +97,42 @@ For a reference of available Meshtastic CLI commands, see https://meshtastic.org
 
 # Extending functionality
 
-As a proof of concept I would like to be able to transfer an image over Meshtastic. These are scratch notes until I've gotten it fully functioning.
+For bot functionality, including features for sending/receiving images and files over Meshtastic, configure the bot service as follows. These steps will assume that the user is "pi".
 
 Install dependencies
 
 `sudo apt install jpegoptim libjpeg-progs python3-pip imagemagick jp2a`
 
+`source meshtastic/bin/activate`
+
 `pip3 install zopfli`
 
-The scripts for a sending node...
+Copy the meshtastic_receiver.py, meshtastic_sender.py, and meshtastic_bot.py scripts to the home directory (/home/pi/ in this case)
 
-* optimize_compress_zip_base64encode_jpg.sh
-* meshtastic_send.py
+Copy meshtastic_bot.service to /etc/systemd/system
 
-These are leveraged within send_batch.sh which can be run on a schedule to send the images over Meshtastic
+Reload the systemd daemon
 
-The scripts for a receiving node...
-* meshtastic_listener.py
-* meshtastic_input.py
-* decodebase64_unzip_jpeg.sh
+`sudo systemctl daemon-reload`
 
-These are leveraged within receive_batch.sh which can be run on a schedule (synced with the sending node) to receive the messages over Meshtastic and decode them
+Start the service and enable it at boot
+
+`sudo systemctl start meshtastic_bot.service`
+
+`sudo systemctl enable meshtastic_bot.service`
+
+To view the logs in realtime, use the following command
+
+`sudo journalctl -u meshtastic_bot.service -f`
+
+For some of the advanced bot commands (such as restart! and reboot!) add the following to sudoers under the "User privilege specification" section
+
+Edit sudoers
+
+`sudo visudo`
+
+Commands to add
+
+`pi ALL=(ALL) NOPASSWD: /bin/systemctl restart meshtastic_bot.service`
+
+pi ALL=(ALL) NOPASSWD: /bin/systemctl reboot`
