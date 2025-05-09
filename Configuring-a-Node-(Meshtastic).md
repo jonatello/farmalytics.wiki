@@ -135,4 +135,4 @@ Commands to add
 
 `pi ALL=(ALL) NOPASSWD: /bin/systemctl restart meshtastic_bot.service`
 
-`pi ALL=(ALL) NOPASSWD: /bin/systemctl reboot`
+`pi ALL=(ALL) NOPASSWD: /sbin/reboot`
