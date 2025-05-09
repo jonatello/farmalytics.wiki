@@ -136,3 +136,11 @@ Commands to add
 `pi ALL=(ALL) NOPASSWD: /bin/systemctl restart meshtastic_bot.service`
 
 `pi ALL=(ALL) NOPASSWD: /sbin/reboot`
+
+# Usage
+
+The general idea is to configure multiple nodes using the above steps and after the bot is running you can easily interface with it from other Meshtastic nodes. Make sure to update the primary channel, you do not want to spam LongFast, I'd recommend creating a new private channel and ensuring it's the only one that exists on these nodes. You can also direct message them and get responses.
+
+When it comes to sending an image you can direct message a single node the "send!" command with appropriate parameters (it uses query-string syntax) to begin the process. The below example will cause it to leverage the meshtastic_sender.py script to send an image captured with Motion (attached webcam), resize to 800x600, and then transfer with a prepended header of "nc". The meshtastic_sender.py script is written in a way that it will initially send a "receive!" command to the specified "dest" node. The receiving node will receive this command telling it to run the meshtastic_receiver.py script with supplied parameters. This message will include the "expected" parameter, telling it how many chunked messages are going to be sent (so that it knows when to stop listening and reconstruct the message). In my case on the receiving node I've updated the default values of "upload" to True and the corresponding "remote_target" and "ssh_key" values to properly have it upload the restored content to a file share that the receiving node has TCP/IP connectivity to. I've defaulted the "run_time" parameter to 60 minutes to prevent it from running indefinitely, but again it will stop immediately and return to bot functionality when the total expected messages have arrived. You can hard code values in the meshtastic_receiver.py and meshtastic_sender.py scripts per node to make these commands simpler to run.
+
+`send!dest=!47a78d36&mode=image_transfer&resize=800x600&header=nc`
