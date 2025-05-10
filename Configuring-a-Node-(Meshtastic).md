@@ -105,7 +105,7 @@ Install dependencies
 
 `source meshtastic/bin/activate`
 
-`pip3 install zopfli`
+`pip3 install zopfli flask tailer`
 
 Copy the meshtastic_receiver.py, meshtastic_sender.py, and meshtastic_bot.py scripts to the home directory (/home/pi/ in this case)
 
