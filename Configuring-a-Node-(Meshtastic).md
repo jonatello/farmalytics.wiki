@@ -107,25 +107,39 @@ Install dependencies
 
 `pip3 install zopfli flask tailer`
 
-Copy the meshtastic_receiver.py, meshtastic_sender.py, and meshtastic_bot.py scripts to the home directory (/home/pi/ in this case)
+Copy the meshtastic_receiver.py, meshtastic_sender.py, meshtastic_bot.py, and meshtastic_web.py scripts to the home directory (/home/pi/ in this case)
+
+Create a templates directory and copy the html files into it for the web service
 
 Copy meshtastic_bot.service to /etc/systemd/system
+
+`cp meshtastic_bot.service /etc/systemd/system/`
+
+Copy meshtastic_web.service to /etc/systemd/system
+
+`cp meshtastic_web.service /etc/systemd/system/`
 
 Reload the systemd daemon
 
 `sudo systemctl daemon-reload`
 
-Start the service and enable it at boot
+Start the web and bot services and enable them at boot
 
 `sudo systemctl start meshtastic_bot.service`
 
 `sudo systemctl enable meshtastic_bot.service`
 
-To view the logs in realtime, use the following command
+`sudo systemctl start meshtastic_web.service`
+
+`sudo systemctl enable meshtastic_web.service`
+
+To view the logs in realtime, use the following commands
 
 `sudo journalctl -u meshtastic_bot.service -f`
 
-For some of the advanced bot commands (such as restart! and reboot!) add the following to sudoers under the "User privilege specification" section
+`sudo journalctl -u meshtastic_web.service -f`
+
+For some of the advanced bot commands (such as restartbot!, restartweb! and reboot!) add the following to sudoers under the "User privilege specification" section
 
 Edit sudoers
 
@@ -134,6 +148,8 @@ Edit sudoers
 Commands to add
 
 `pi ALL=(ALL) NOPASSWD: /bin/systemctl restart meshtastic_bot.service`
+
+`pi ALL=(ALL) NOPASSWD: /bin/systemctl restart meshtastic_web.service`
 
 `pi ALL=(ALL) NOPASSWD: /sbin/reboot`
 
